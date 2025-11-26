@@ -1,0 +1,568 @@
+/* --- Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px; /* Padding thodi kam ki taki mobile pe space mile */
+}
+
+/* --- Main Layout Container (GRID SYSTEM) --- */
+.container {
+    background-color: #fff;
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    
+    /* GRID SETUP */
+    display: grid;
+    /* Desktop Layout: Left (Heart), Right (Content + Charts) */
+    grid-template-columns: 1fr 1.2fr; 
+    grid-template-areas: 
+        "graphic content"
+        "graphic charts"
+        "footer footer";
+    column-gap: 20px;
+}
+
+/* --- Grid Area Assigning --- */
+.graphic-section { 
+    grid-area: graphic; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content-section { 
+    grid-area: content; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center vertically */
+}
+
+.charts-container { 
+    grid-area: charts; 
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    max-width: 450px;
+}
+
+.footer-citation { 
+    grid-area: footer; 
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #333;
+    text-align: center;
+}
+
+/* --- Graphic Elements --- */
+.heart-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    display: inline-block; 
+}
+
+.heart-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(2px 4px 6px rgba(245, 0, 135, 0.2)); 
+}
+
+.heart-fill-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    -webkit-mask-image: url('heart.png');
+    mask-image: url('heart.png');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    clip-path: inset(100% 0 0 0);
+    -webkit-clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.1s linear, -webkit-clip-path 0.1s linear;
+}
+
+/* --- Overlays & Badges --- */
+.impact-badge {
+    position: absolute;
+    bottom: 0px; left: -20px;
+    background-color: #0f5a7a;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+    padding: 15px 25px;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.4s ease-out;
+    z-index: 10;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.impact-badge.visible { opacity: 1; transform: scale(1); }
+
+.mace-overlay {
+    position: absolute;
+    top: 55%; left: 50%;
+    transform: translate(-50%, -40px); 
+    background-color: transparent;
+    color: #ffffff; 
+    text-align: center;
+    line-height: 1.1;
+    width: 100%;
+    font-size: 2rem; 
+    font-weight: 500;
+    opacity: 0; 
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.mace-overlay .big-text { font-size: 2.5rem; font-weight: 700; display: block; margin-top: 5px; }
+.mace-overlay.visible { opacity: 1; transform: translate(-50%, 0px); }
+
+.mace-overlay-5 {
+    position: absolute;
+    top: 57%; left: 50%;
+    transform: translate(-50%, -40px); 
+    background-color: transparent;
+    color: #ffffff; 
+    text-align: center;
+    line-height: 1.1;
+    width: 100%;
+    font-size: 2.3rem; 
+    font-weight: 500;
+    opacity: 0; 
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.mace-overlay-5 .big-text { font-size: 3rem; font-weight: 600; display: block; margin-top: 5px; color: #fc0e8f; }
+.mace-overlay-5.visible { opacity: 1; transform: translate(-50%, 0px); }
+
+/* --- NEW LDL OVERLAY STYLE --- */
+.mace-overlay-ldl {
+    position: absolute;
+    top: 57%; left: 50%;
+    transform: translate(-50%, -40px); /* Start slightly higher */
+    background-color: transparent; /* No background as requested */
+    color: #ffffff; /* White text */
+    text-align: center;
+    line-height: 1.1;
+    width: 100%;
+    font-size: 1.7rem; 
+    font-weight: 500;
+    opacity: 0; /* Hidden by default */
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5); /* Shadow taaki white text image pe dikhe */
+}
+
+.mace-overlay-ldl .big-text {
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+    margin-top: 5px;
+}
+
+.mace-overlay-ldl.visible {
+    opacity: 1;
+    transform: translate(-50%, 0px);
+}
+
+/* --- Content Styling --- */
+.header-badge {
+    background-color: #125e83;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 25px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 15px;
+    align-self: flex-start;
+}
+
+.main-title {
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: #000;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.sub-info p {
+    font-size: 1.2rem;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+/* --- Charts Styling --- */
+.chart-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+}
+
+.chart-label {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    white-space: nowrap;
+}
+.ldl-color { color: #d66ba5; }
+.tg-color { color: #c94e9d; } 
+.hdl-color { color: #c14b98; }
+
+.bar-container {
+    position: relative;
+    height: 120px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.bar-tube {
+    width: 14px;
+    height: 100%;
+    border: 2px solid #555;
+    background-color: #fff;
+}
+
+.bar-marker {
+    position: absolute;
+    width: 40px;
+    height: 8px;
+    bottom: 20px; 
+    z-index: 2;
+    cursor: ns-resize; 
+    touch-action: none; 
+}
+.ldl-bg { background-color: #e491c6; }
+.tg-bg  { background-color: #c46826; }
+.hdl-bg { background-color: #4b7a2a; }
+
+.chart-item:hover .bar-marker { transform: scaleX(1.1); }
+
+.chart-value {
+    margin-top: 10px;
+    text-align: center;
+    color: #000;
+}
+.chart-value .bold { display: block; font-size: 1.4rem; font-weight: 700; }
+.chart-value .unit { font-size: 0.9rem; color: #333; }
+
+
+/* --- RESPONSIVE ADJUSTMENTS (MOBILE VIEW) --- */
+@media (max-width: 767px) {
+    html, body {
+        overflow: hidden; /* Scroll band karega */
+        touch-action: none; /* Browser ke default touch gestures band karega */
+        height: 100%; /* Height fix rakhega */
+        position: fixed; /* Page ko hilne se rokega */
+        width: 100%;
+    }
+
+    .container {
+        padding: 20px;
+        /* Change Grid for Mobile: Split Top */
+        grid-template-columns: 1fr 1fr; /* 50% left, 50% right */
+        grid-template-areas: 
+            "graphic content"
+            "charts charts"
+            "footer footer";
+        row-gap: 30px;
+    }
+
+    /* Left Side (Heart) */
+    .graphic-section {
+        padding-right: 5px;
+        justify-content: flex-start;
+    }
+    
+    .heart-wrapper {
+        max-width: 100%; /* Allow it to fit column */
+    }
+
+    /* Right Side (Text) */
+    .content-section {
+        padding-left: 10px;
+        align-items: flex-start; /* Align left */
+        text-align: left;
+    }
+
+    .header-badge {
+        font-size: 0.6rem;
+        padding: 5px 15px;
+        margin-bottom: 10px;
+        
+        /* NEW: Text ko center karne ke liye */
+        text-align: center;
+        line-height: 1.3; /* Agar 2 lines me aaye to gap thik rahe */
+    }
+
+    .main-title {
+        font-size: 1.3rem; /* Chhota kiya taki cut na ho */
+        margin-bottom: 10px;
+    }
+
+    .sub-info p {
+        font-size: 0.9rem;
+    }
+
+    /* Bottom (Charts) */
+    .charts-container {
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 10px;
+    }
+
+    /* Badge & Overlay Adjustments for small heart */
+    .impact-badge {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+        left: -10px;
+        bottom: -10px;
+    }
+
+    .mace-overlay, .mace-overlay-5 {
+        font-size: 0.9rem;
+    }
+    .mace-overlay-5 .big-text {
+        font-size: 1.4rem;
+    }
+
+    .mace-overlay .big-text {
+        font-size: 1.1rem;
+    }
+
+     .mace-overlay-ldl {
+        font-size: 0.8rem;
+    }
+    .mace-overlay-ldl .big-text {
+        font-size: 1.1rem;
+    }
+}
+
+/* --- TABLET VIEW (iPad / Vertical Tablets) --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    html, body {
+        overflow: hidden;
+        touch-action: none;
+        height: 100%;
+        position: fixed;
+        width: 100%;
+    }
+    
+    .container {
+        padding: 30px;
+        /* Tablet par bhi "Top Split, Bottom Charts" layout use karenge */
+        /* Taki content squeezed na dikhe */
+        grid-template-columns: 1fr 1fr; 
+        grid-template-areas: 
+            "graphic content"
+            "charts charts"
+            "footer footer";
+        column-gap: 30px; /* Mobile se thoda zyada gap */
+        row-gap: 40px;
+    }
+
+    /* --- Left Side (Heart) --- */
+    .graphic-section {
+        justify-content: center; /* Tablet pe center achha lagta hai */
+        padding-right: 0;
+    }
+    
+    .heart-wrapper {
+        max-width: 300px; /* Mobile se bada, Desktop se chhota */
+    }
+
+    /* --- Right Side (Text) --- */
+    .content-section {
+        padding-left: 0;
+        align-items: flex-start;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .header-badge {
+        font-size: 0.85rem;
+        text-align: left; /* Tablet pe wapis left align kar sakte hain */
+    }
+
+    .main-title {
+        font-size: 2.2rem; /* Font thoda bada */
+        margin-bottom: 15px;
+    }
+
+    .sub-info p {
+        font-size: 1rem;
+    }
+
+    /* --- Bottom (Charts) --- */
+    .charts-container {
+        width: 100%;
+        max-width: 600px; /* Charts ko thoda failne ki jagah dein */
+        margin: 20px auto 0 auto; /* Center align */
+        justify-content: space-around;
+    }
+
+    /* --- Footer --- */
+    .footer-citation {
+        text-align: center;
+    }
+
+    /* --- Overlay Text Adjustments for Tablet Size --- */
+    .mace-overlay, .mace-overlay-5 {
+        top: 60%;
+        font-size: 1.5rem;
+    }
+    .mace-overlay .big-text, .mace-overlay-5 .big-text {
+        font-size: 2.6rem;
+    }
+
+     .mace-overlay-ldl {
+        font-size: 1.5rem;
+    }
+    .mace-overlay-ldl .big-text {
+        font-size: 2.6rem;
+    }
+}
+
+/* --- LARGE SCREENS, 4K MONITORS & TV (Min-width: 1600px) --- */
+@media (min-width: 1600px) {
+    
+    /* Base font normal rakha hai taaki cheezein huge na dikhe */
+    body {
+        font-size: 16px; 
+    }
+
+    .container {
+        max-width: 1300px; /* Width 1600 se kam karke 1300 kar di */
+        padding: 50px;
+        column-gap: 40px;
+    }
+
+    /* --- Heart Graphic Section --- */
+    .heart-wrapper {
+        max-width: 450px; /* Heart ka size 600 se kam karke 450 kiya */
+    }
+
+    /* --- Content Typography --- */
+    .header-badge {
+        font-size: 1rem;
+        padding: 10px 30px;
+        margin-bottom: 20px;
+    }
+
+    .main-title {
+        font-size: 3.5rem; /* Title 4.5 se 3.5 kiya */
+        margin-bottom: 20px;
+        line-height: 1.1;
+    }
+
+    .sub-info p {
+        font-size: 1.3rem; /* Text thoda chhota kiya */
+        margin-bottom: 8px;
+    }
+
+    /* --- Charts Section --- */
+    .charts-container {
+        max-width: 650px; /* Charts area ko 800 se 650 kiya */
+        margin-top: 50px;
+    }
+
+    .chart-item {
+        width: 100px;
+    }
+
+    .chart-label {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+
+    .bar-container {
+        height: 180px; /* Height 250 se kam karke 180 kar di */
+    }
+
+    .bar-tube {
+        width: 18px;
+        border-width: 2px;
+    }
+
+    .bar-marker {
+        width: 55px; /* Marker width 70 se 55 ki */
+        height: 10px;
+        bottom: 25px;
+    }
+
+    .chart-value {
+        margin-top: 15px;
+    }
+    
+    .chart-value .bold {
+        font-size: 1.8rem;
+    }
+    
+    .chart-value .unit {
+        font-size: 1rem;
+    }
+
+    /* --- Overlays & Badges --- */
+    .impact-badge {
+        font-size: 1.2rem;
+        padding: 18px 25px;
+        left: -30px;
+        bottom: 5px;
+    }
+
+    .mace-overlay, .mace-overlay-5 {
+        font-size: 1.6rem; 
+    }
+
+    .mace-overlay .big-text, .mace-overlay-5 .big-text {
+        font-size: 3rem; /* Percentage text 4rem se 3rem kiya */
+        margin-top: 5px;
+    }
+
+    .mace-overlay-5 {
+        top: 62%;
+    }
+
+     .mace-overlay-ldl {
+        font-size: 1.5rem;
+    }
+    .mace-overlay-ldl .big-text {
+        font-size: 2.6rem;
+    }
+
+    /* Footer */
+    .footer-citation {
+        font-size: 1rem;
+        margin-top: 40px;
+    }
+}
+
